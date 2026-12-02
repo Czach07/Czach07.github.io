@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheese Run</title>
+  <link rel="icon" type="image/x-icon"
+    href="https://www.thetakeout.com/img/gallery/cheese-comes-in-wheels-for-a-reason-only-science-can-explain/l-intro-1754501600.jpg">
+  <style>
+    body {
+      text-align: center;
+      background-color: #87ceeb;
+    }
+
+    canvas {
+      background-color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+  <img hidden id="cheese"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBUTQ1BmXvtKYp0umAz5RX6Y4A5VE6zPugdF6Ur_gXa8J1BBmaAj21lwE:https://www.schultzscheese.com/wp-content/uploads/2015/06/swiss.jpg&s=10">
+  <br>
+  <img hidden id="rock"
+    src="https://www.deckorators.com/cdn/shop/files/deckorators-landscape-extra-large-rock-tan.png?v=1732225257">
+  <br>
+  <img hidden id="store"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3NSCvKpneVioDFJoEUtofHekmjrYr8TaezVrz1M68c6cEtAiy_XKjgofs:https://img.magnific.com/free-vector/store-grocery-shop-building-isolated-white-background_1284-14054.jpg%3Fsemt%3Dais_hybrid%26w%3D740%26q%3D80&s=10">
+  <canvas id="canvas" width="640" height="480" style="border:1px solid #000;"></canvas>
+</body>
+
+</html>
+<script>
+  let canvas = document.getElementById("canvas");
+  let ctx = canvas.getContext("2d");
+  let cheese = document.getElementById("cheese");
+  let rock = document.getElementById("rock");
+  let store = document.getElementById("store");
+  let bgx = canvas.width;
+  let bgy = 0
+  let ox = bgx;
+  let oy = 400;
+  let x = 10;
+  let y = oy;
+  let speed = 10;
+  let oSpeed = 2;
+  let bgSpeed = 1;
+  setInterval(update, 16);
+  function update() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(store, bgx, bgy, canvas.width, canvas.height);
+    ctx.drawImage(rock, ox, oy, 95, 95);
+    ctx.drawImage(cheese, x, y, 95, 95);
+    if (bgx >= -canvas.width) {
+      bgx = bgx - bgSpeed;
+    } else {
+      bgx = canvas.width;
+    }
+    if (ox >= -canvas.width) {
+      ox = ox - oSpeed;
+    } else {
+      ox = canvas.width;
+    }
+
+    if (y > 400) {
+      y = y - speed;
+      speed = speed - 0.3;
+    } else {
+      speed = 0;
+    }
+    if (x > ox - 5) {
+      if (x < ox + 5) {
+        if (y > oy - 5) {
+          if (y < oy + 5) {
+            oSpeed = 0;
+            bgSpeed = 0;
+
+          }
+        }
+      }
+    }
+  }
+  document.addEventListener("click", update);
+</script>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>canvasBouncingBox</title>
+</head>
+
+<body>
+  <canvas id="Canvas" width="1350" height="567" style="border:1px solid #000;">
+  </canvas>
+</body>
+
+</html>
+<script>
+  let canvas = document.getElementById("Canvas");
+  let ctx = canvas.getContext("2d");
+  let x = [1, 70, 100, 32, 10, 82, 143, 90, 60, 190]
+  let y = [3, 5, 90, 45, 60, 100, 10, 19, 67, 200]
+  let dirctionX = 1
+  let dirctionY = 1
+  for (let i = 0; i < 1000; i = i + 1) {
+    x.push(Math.random()*1000)
+    y.push(Math.random()*1000)
+  }
+    setInterval(update, 7)
+    function update() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      for (let i = 0; i < 1000; i = i + 1) {
+        ctx.fillRect(x[i], y[i], 50, 50)
+        x[i] = x[i] + dirctionX
+        y[i] = y[i] + dirctionY
+        if (y[i] < 0) {
+          dirctionY = 1
+        }
+        if (x[i] < 0) {
+          dirctionX = 1
+        }
+        if (x[i] > canvas.width) {
+          dirctionX = -1
+        }
+        if (y[i] > canvas.height) {
+          dirctionY = -1
+        }
+      }
+    }
+</script>
